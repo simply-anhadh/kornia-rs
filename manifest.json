@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "prepared_at": "2026-12-28T11:05Z",
+  "placeholders": {
+    "{{MODEL}}": "model id from the tapped button",
+    "{{EFFORT}}": "effort from the tapped button",
+    "{{HASH}}": "first 7 characters of the item's new commit SHA, after the Assisted-by trailer gets the model"
+  },
+  "commit_rewrite": {
+    "applies_to": "only the commits listed under new_commits; earlier commits are left alone",
+    "find": "Assisted-by: Claude Code",
+    "replace": "Assisted-by: Claude Code:{{MODEL}}",
+    "author_and_committer": "simply-anhadh <simply-anhadh@users.noreply.github.com>",
+    "keep_author_date": true
+  },
+  "items": [
+    {
+      "id": "1969-part1",
+      "action": "push_then_open_pr",
+      "upstream": "kornia/kornia-rs",
+      "fork": "simply-anhadh/kornia-rs",
+      "base_branch": "main",
+      "base_sha": "b345e3b6813157ba989fbb00323cef6fb65c11e2",
+      "head_branch": "fix-nearest-round-test-references",
+      "temp_branch": "ntfy/1969-part1",
+      "expected_temp_sha": "5b1c6b9a0c881a202da6283493fc1c04e6af0be2",
+      "new_commits": ["5b1c6b9a0c881a202da6283493fc1c04e6af0be2"],
+      "head_branch_on_fork_before": null,
+      "title_file": "1969-part1-title.txt",
+      "body_file": "1969-part1-body.md",
+      "draft": false
+    },
+    {
+      "id": "1969-part2",
+      "action": "push_then_open_pr",
+      "upstream": "kornia/kornia-rs",
+      "fork": "simply-anhadh/kornia-rs",
+      "base_branch": "main",
+      "base_sha": "b345e3b6813157ba989fbb00323cef6fb65c11e2",
+      "head_branch": "fix-windows-gnu-mul-add",
+      "temp_branch": "ntfy/1969-part2",
+      "expected_temp_sha": "a49e58ee669418da062e90e95fae4ea574bc6dc8",
+      "new_commits": ["a49e58ee669418da062e90e95fae4ea574bc6dc8"],
+      "head_branch_on_fork_before": null,
+      "title_file": "1969-part2-title.txt",
+      "body_file": "1969-part2-body.md",
+      "draft": false,
+      "note": "the changelog file stays changelog.d/+windows-gnu-fma.fixed.md; renaming it to the PR number is a later push, not part of the tap"
+    },
+    {
+      "id": "7123",
+      "action": "push_to_existing_pr_then_comment",
+      "upstream": "kornia/kornia",
+      "fork": "simply-anhadh/kornia",
+      "pr_number": 7123,
+      "head_branch": "fix-five-point-rectified-basis",
+      "head_branch_on_fork_before": "e806dd50d6eff416ac4ba40d4989a86d316d20c6",
+      "temp_branch": "ntfy/7123",
+      "expected_temp_sha": "222af606f9a17ee12360a79f7eb47341d0b13d05",
+      "new_commits": ["222af606f9a17ee12360a79f7eb47341d0b13d05"],
+      "push": "fast-forward only: stop if the fork's head branch is no longer at head_branch_on_fork_before",
+      "comment_file": "7123-reply.md"
+    },
+    {
+      "id": "1960",
+      "action": "replace_pr_body_only",
+      "upstream": "kornia/kornia-rs",
+      "fork": "simply-anhadh/kornia-rs",
+      "pr_number": 1960,
+      "head_branch": "fix-twoview-points-refined-pose",
+      "expected_head_sha": "92fa99ae9bce9038a427afab761677d84ebaea08",
+      "new_commits": [],
+      "push": "none: the branch stays as it is",
+      "body_file": "1960-body.md",
+      "keep": "the Model and Effort lines in the AI usage disclosure are the user's own and stay as written; only {{MODEL}} in the last line is filled",
+      "do_not": ["mark ready for review"]
+    }
+  ],
+  "out_of_scope": ["NeuroDyads #7", "marking #1960 ready for review"]
+}

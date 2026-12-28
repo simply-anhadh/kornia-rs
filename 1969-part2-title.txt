@@ -1,0 +1,1 @@
+fix(imgproc): fuse mul_add on windows-gnu x86 in the bit-exact kernels

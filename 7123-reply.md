@@ -1,0 +1,5 @@
+Thanks @ducha-aiki. {{HASH}} keeps the X/W rotation only when the (y2, x1, y1) dependence n is itself nearly an essential matrix, |n5² − n6² − n7²| ≤ 1e-3 |n|². That is read from the diagonal of the Gram adjugate, so there is still one solve. Your plane case is now a regression test (tz = 0.1599, 0.05, −0.3 and 1.0, float32 and float64). On CPU its best distance is 7.9e-10 in float64 and 3.7e-6 in float32, against 0.983 on e806dd5.
+
+I picked 1e-3 from 20,000 fronto-parallel plane scenes (random roll, tx, depth 2 to 8, |tz| from 1e-6 to 0.3, 1,000 of them rectified). Below a defect of 1e-3, main lost E (error above 1e-3) in 4,111 float64 scenes and the rotated basis in 455. Above it they were about even, 173 against 178, and the gated version gives main's 173. Epipolar and RANSAC suites on CPU, PyTorch 2.16, float32 and float64: 1,660 passed, and the 14 failures are `torch.jit.script` tests that fail the same way on main. CUDA is not checked.
+
+Posted on behalf of @simply-anhadh by Claude Code ({{MODEL}}).
